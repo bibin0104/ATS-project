@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.1' // 안정적인 버전으로 설정했습니다.
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'bin.boot'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21) // 자바 21 버전 사용
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. 웹 서버 기능 (화면 및 API 만들기 위해 필수)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. 데이터베이스 관련 (JPA 및 오라클 연결)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'com.oracle.database.jdbc:ojdbc11:23.3.0.23.09' // 혹은 기존 ojdbc8 사용 가능
+
+    // 3. 편의 기능 (Lombok - 코드 줄여주는 도구)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 4. 테스트 기능 (코드 점검용)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

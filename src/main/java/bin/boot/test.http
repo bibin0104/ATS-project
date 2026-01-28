@@ -1,0 +1,35 @@
+### 1단계: 지원자 등록 (기초 데이터 만들기)
+POST http://localhost:8080/evaluation/create
+Content-Type: application/json
+
+{
+  "applicantName": "나신입",
+  "currentStage": "최종",
+  "docEvaluator": "인사팀장",
+  "intEvaluator": "기술팀장",
+  "techStack": "Java, Spring Boot",
+  "comment": "실력이 아주 좋음"
+}
+
+### 2단계: 동료 평가 입력 (AI가 읽을거리 제공)
+POST http://localhost:8080/evaluation/3/peer-review
+Content-Type: application/json
+
+{
+  "reviewerName": "동료1",
+  "department": "개발팀",
+  "score": 5,
+  "comment": "협업 능력이 뛰어나고, 팀 분위기를 좋게 만듭니다. 기술 공유도 적극적입니다."
+}
+
+### 3단계: [핵심] 최종 집계 및 AI 분석 실행!
+# @timeout 600
+POST http://localhost:8080/evaluation/3/finalize
+Content-Type: application/json
+
+### 4단계: 결과 확인 (AI가 쓴 평가서 보기)
+GET http://localhost:8080/evaluation/3
+Accept: application/json
+
+### 전체 목록 조회 (여기서 나최종 님을 찾아보세요)
+GET http://localhost:8080/evaluation/list
